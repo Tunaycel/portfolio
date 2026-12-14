@@ -1,0 +1,249 @@
+.scene {
+  color: #92eced;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene text {
+  font: 500 19px var(--mono);
+  text-anchor: middle;
+  stroke: none;
+  fill: #efffff;
+}
+.scene text[fill] {
+  fill: revert-layer;
+}
+.scene .orbit,
+.scene .pulse,
+.scene .crop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene .orbit {
+    animation: spinScene 4s linear infinite;
+  }
+  .scene .pulse {
+    animation: rippleScene 2s infinite;
+  }
+  .scene .stream {
+    stroke-dasharray: 6 9;
+    animation: streamScene 1s linear infinite;
+  }
+  .scene .ink {
+    stroke-dasharray: 750;
+    animation: traceScene 2.4s ease-out both;
+  }
+  .scene .deliver {
+    animation: deliverScene 3s ease-in-out infinite;
+  }
+  .scene .equalize {
+    animation: levelScene 0.7s ease-in-out infinite alternate;
+    transform-origin: 270px 180px;
+  }
+  .scene .playhead {
+    animation: headScene 3s linear infinite;
+  }
+  .scene .quarantine {
+    animation: reviewScene 4s ease-in-out infinite alternate;
+  }
+  .scene .cable {
+    animation: cableScene 6s ease-in-out infinite alternate;
+  }
+  .scene .snow {
+    animation: snowScene 3s linear infinite;
+  }
+  .scene .rise {
+    animation: riseScene 1.4s ease-out;
+  }
+  .scene .belt {
+    animation: beltScene 4s linear infinite;
+  }
+  .scene .scanner {
+    animation: readScene 1.7s ease-in-out infinite alternate;
+  }
+  .scene .crop {
+    animation: cropScene 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes spinScene {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rippleScene {
+  to {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+@keyframes streamScene {
+  to {
+    stroke-dashoffset: -45;
+  }
+}
+@keyframes traceScene {
+  from {
+    stroke-dashoffset: 750;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes deliverScene {
+  50% {
+    transform: translate(16px, -25px) rotate(3deg);
+  }
+}
+@keyframes levelScene {
+  to {
+    transform: scaleY(0.28);
+  }
+}
+@keyframes headScene {
+  to {
+    transform: translateX(460px);
+  }
+}
+@keyframes reviewScene {
+  20% {
+    transform: none;
+  }
+  80%,
+  100% {
+    transform: translate(228px, 0);
+  }
+}
+@keyframes cableScene {
+  to {
+    transform: translate(350px, -138px);
+  }
+}
+@keyframes snowScene {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-23px, 56px);
+  }
+}
+@keyframes riseScene {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+@keyframes beltScene {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(352px);
+  }
+}
+@keyframes readScene {
+  to {
+    transform: translateY(122px);
+  }
+}
+@keyframes cropScene {
+  to {
+    transform: scale(0.72);
+  }
+}
+.study:has(.paused) .scene * {
+  animation-play-state: paused;
+}
+.study .motion {
+  display: block;
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: 14px var(--sans);
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .study .motion {
+    display: none;
+  }
+}
+.scene g.orbit {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.chapter {
+  padding-top: 40px;
+}
+.chapter a {
+  color: var(--accent);
+}
+.chapter .spread {
+  display: grid;
+  grid-template-columns: 45% 50%;
+  gap: 5%;
+  align-items: center;
+  margin: 48px 0 90px;
+}
+.chapter h1 {
+  font: 500 clamp(54px, 6.6vw, 114px)/1 var(--sans);
+  text-transform: none;
+  letter-spacing: -0.07em;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+.chapter dl {
+  margin: 38px 0;
+}
+.chapter dl div {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.chapter dt {
+  color: var(--muted);
+}
+.chapter dd {
+  margin: 0;
+}
+.chapter article {
+  align-items: start;
+  grid-template-columns: 38% 55%;
+  gap: 7%;
+}
+.chapter article h2 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+.chapter .following {
+  font-size: clamp(20px, 3vw, 44px);
+  margin-top: 42px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .chapter .spread,
+  .chapter article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .chapter .spread {
+    margin: 26px 0 40px;
+  }
+  .chapter article {
+    padding: 32px 0;
+  }
+  .chapter dl {
+    font-size: 14px;
+  }
+}

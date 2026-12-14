@@ -18,13 +18,16 @@ import "./studio.css";
 import "./research.css";
 import { siteUrl } from "@/lib/site";
 export const metadata: Metadata = {
-  title: { default: "Hüseyin Tunay Çelik — Software Engineer", template: "%s — Tunay Çelik" },
+  title: {
+    default: "Hüseyin Tunay Çelik — Cloud Security & DevSecOps",
+    template: "%s — Tunay Çelik",
+  },
   description:
-    "Hüseyin Tunay Çelik is a software engineer in Wrocław working across product development, applied machine learning and cloud systems. Explore selected projects and engineering experience.",
+    "Hüseyin Tunay Çelik is a software engineer in Wrocław working across Kubernetes, browser security and incident response. Explore selected projects and engineering experience.",
   authors: [{ name: "Hüseyin Tunay Çelik" }],
   metadataBase: siteUrl(),
   openGraph: {
-    title: "Hüseyin Tunay Çelik — Software Engineer",
+    title: "Hüseyin Tunay Çelik — Cloud Security & DevSecOps",
     description:
       "Software engineering, product development and cloud systems by Hüseyin Tunay Çelik.",
     type: "website",
@@ -44,3 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+import "@fontsource/instrument-serif/latin-ext-400-italic.css";
+import "./folio.css";
+import "./study.css";
+import "./scenes.css";

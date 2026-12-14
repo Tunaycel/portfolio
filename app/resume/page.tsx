@@ -1,3 +1,4 @@
+import { jobs, recent, contributions } from "@/lib/career";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
@@ -25,9 +26,9 @@ export default function Resume() {
       <header>
         <p className="eyebrow">Professional profile</p>
         <h1>Hüseyin Tunay Çelik</h1>
-        <p className="resume-title">Software Engineer · Product development · Cloud systems</p>
+        <p className="resume-title">Cloud Security & DevSecOps Engineer</p>
         <p>
-          Wrocław, Poland · <a href="mailto:h.tunaycelik@gmail.com">h.tunaycelik@gmail.com</a>
+          Wrocław, Poland · <a href="mailto:h.tunay.celik@gmail.com">h.tunay.celik@gmail.com</a>
         </p>
         <p>
           <a href="https://github.com/Tunaycel">github.com/Tunaycel</a> ·{" "}
@@ -37,52 +38,40 @@ export default function Resume() {
         </p>
       </header>
       <section>
-        <h2>Profile</h2>
-        <p>
-          Final-year Computer Science student with experience building full-stack applications,
-          cloud systems and applied machine-learning workflows. Recent work includes local language
-          model data extraction, product interfaces, API design and AWS deployment.
-        </p>
+        <h2>Experience</h2>
+        {jobs.map(([name, title, date, text]) => (
+          <div key={name}>
+            <h3>
+              {name} · {title}
+            </h3>
+            <p>{date}</p>
+            <p>{text}</p>
+          </div>
+        ))}
       </section>
       <section>
-        <h2>Experience</h2>
-        <h3>Software Engineering Intern — Nest2Move Sp. z o.o.</h3>
-        <p className="resume-date">March–September 2026 · 6 months · Kraków (Remote)</p>
-        <p>
-          Full-stack development across two B2B SaaS products, from database schema to deployment.
-        </p>
-        <h4>Pro2Move — B2B procurement platform</h4>
-        <ul>
-          <li>
-            Built JWT authentication with token generation and login verification; developed Fastify
-            REST endpoints for approvals and documented and tested them with Postman.
-          </li>
-          <li>
-            Designed Prisma schemas, PostgreSQL migrations and test-data seeds; implemented the
-            Approvals Inbox and Detail views with approve, reject and delegate actions, payload
-            validation, loading skeletons and error states.
-          </li>
-          <li>
-            Built an LLM enrichment pipeline over approximately 110 company websites using locally
-            hosted Qwen via Ollama and prompt templates to extract industry and market positioning.
-          </li>
-          <li>Connected the API Access frontend to the Apinizer request API.</li>
-        </ul>
-        <h4>PazarPilot — e-commerce integration platform</h4>
-        <ul>
-          <li>
-            Architected a shared marketplace adapter interface and implemented REST clients with
-            OAuth refresh and retry logic for listings and orders across two platforms.
-          </li>
-          <li>
-            Built warehouse locations, inventory movements and stock overview, plus shipping API
-            workflows for shipment creation, labels and status tracking.
-          </li>
-          <li>Containerised the stack with Docker and Docker Compose.</li>
-        </ul>
+        <h2>Open source</h2>
+        {contributions.map(([name, count, text, url]) => (
+          <div key={name}>
+            <h3>
+              <a href={url}>
+                {name} · {count}
+              </a>
+            </h3>
+            <p>{text}</p>
+          </div>
+        ))}
       </section>
       <section>
         <h2>Selected projects</h2>
+        {recent.slice(0, 3).map(([name, stack, text]) => (
+          <div key={name}>
+            <h3>
+              {name} · {stack}
+            </h3>
+            <p>{text}</p>
+          </div>
+        ))}
         {projects
           .filter((p) => p.slug !== "local-llm-pipeline")
           .map((p) => (

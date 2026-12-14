@@ -4,22 +4,28 @@ import { Work } from "@/components/Work";
 import { About } from "@/components/About";
 import { ResearchFeature } from "@/components/ResearchFeature";
 import { Contact } from "@/components/Contact";
-import { projects } from "@/lib/projects";
+import { catalog as projects } from "@/lib/catalog";
 import { ArrowIcon } from "@/components/ArrowIcon";
+const featured = new Set(["pazarpilot", "waymark"]);
 export default function Home() {
   return (
-    <>
+    <div className="tour">
       <Header />
       <main id="main">
-        <Hero />
+        <Hero
+          projects={projects
+            .slice()
+            .sort((a, b) => Number(featured.has(b.slug)) - Number(featured.has(a.slug)))
+            .map(({ name, summary, stack }) => ({ name, summary, stack }))}
+        />
         <Work
-          projects={projects.map(({ slug, name, category, summary, stack, role }) => ({
-            slug,
+          projects={projects.map(({ slug, name, category, summary, role, diagram }) => ({
+            href: "/work/" + slug,
             name,
             category,
             summary,
-            stack,
             role,
+            diagram,
           }))}
         />
         <ResearchFeature />
@@ -32,6 +38,6 @@ export default function Home() {
           LinkedIn <ArrowIcon />
         </a>
       </footer>
-    </>
+    </div>
   );
 }
