@@ -33,6 +33,8 @@ try {
     "/research/azure-incident-response",
     "/work/local-llm-pipeline",
     "/work/pazarpilot",
+    "/work/waymark",
+    "/work/resend-voxgig-sdk",
     "/work/plusemlak",
     "/work/cvforge",
     "/work/data-stock",
@@ -41,6 +43,10 @@ try {
     const response = await fetch(base + route);
     assert.equal(response.status, 200, route);
     const html = await response.text();
+    if (route === "/") assert.match(html, /href="\/work\/pazarpilot"/);
+    if (route === "/") assert.match(html, /href="\/work\/resend-voxgig-sdk"/);
+    if (route === "/resume" || route === "/work/resend-voxgig-sdk")
+      assert.match(html, /Voxgig Resend SDK/);
     assert.match(html, /<h1[ >]/, route);
     assert.match(html, /Hüseyin Tunay Çelik/, route);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");

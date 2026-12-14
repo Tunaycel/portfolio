@@ -1,69 +1,72 @@
 "use client";
+import { Study } from "./Study";
+
 import { useState } from "react";
-import Link from "next/link";
-import type { Project } from "@/lib/projects";
-import { ProjectVisual } from "./ProjectVisual";
 import { ArrowIcon } from "./ArrowIcon";
-const filters = ["All work", "AI integration", "Full-stack", "Cloud & backend"] as const;
-export type ProjectSummary = Pick<
-  Project,
-  "slug" | "name" | "category" | "summary" | "stack" | "role"
->;
-export function Work({ projects }: { projects: ProjectSummary[] }) {
-  const [filter, setFilter] = useState<string>("All work");
-  const selected = projects.filter((p) => filter === "All work" || p.category === filter);
+import type { Project } from "@/lib/projects";
+type Entry = Pick<Project, "name" | "role" | "summary" | "diagram"> & {
+  href?: string;
+  category: string;
+};
+export function Work({ projects }: { projects: Entry[] }) {
+  const [category, set] = useState("All");
+  const entries = projects;
+  const [name, choose] = useState("");
+  const filtered = entries.filter((e) => category === "All" || category === e.category);
+  const selected = filtered.find((e) => e.name === name) ?? filtered[0];
   return (
-    <section className="section container" id="work">
-      <p className="eyebrow">01 / Selected work</p>
-      <div className="section-heading">
-        <h2>
-          Ideas, made <em>real.</em>
-        </h2>
-        <p>
-          Selected projects and engineering work.
-          <br />
-          The thinking behind the work, included.
-        </p>
+    <section className="folio" id="work">
+      <h2>Projects</h2>
+      <div className="categories">
+        {["All", ...new Set(entries.map((e) => e.category))].map((c) => (
+          <button
+            key={c}
+            aria-pressed={category === c}
+            onClick={() => {
+              set(c);
+              choose("");
+            }}
+          >
+            {c}
+          </button>
+        ))}
       </div>
-      <div className="work-controls">
-        <div className="filters" role="group" aria-label="Filter projects">
-          {filters.map((f) => (
-            <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
-              {f}
-              {f === "All work" && <sup>05</sup>}
+      <div className="catalog">
+        <select
+          className="project-select"
+          aria-label="Project"
+          value={selected.name}
+          onChange={(event) => choose(event.target.value)}
+        >
+          {filtered.map((e) => (
+            <option key={e.name}>{e.name}</option>
+          ))}
+        </select>
+        <div className="index" key={category}>
+          {filtered.map((e) => (
+            <button key={e.name} aria-pressed={e === selected} onClick={() => choose(e.name)}>
+              {e.name}
             </button>
           ))}
         </div>
-        <span className="result-count" aria-live="polite">
-          {String(selected.length).padStart(2, "0")} projects
+        <span role="status" className="announce">
+          {selected.name}
         </span>
+        <div key={selected.name} className="sheet">
+          <div>
+            <small>{selected.role}</small>
+            <h3>{selected.name}</h3>
+            <p>{selected.summary}</p>
+            {selected.href && (
+              <a href={selected.href}>
+                Read case study
+                <ArrowIcon />
+              </a>
+            )}
+          </div>
+          <Study name={selected.name} diagram={selected.diagram} />
+        </div>
       </div>
-      <div className="project-grid">
-        {selected.map((p) => (
-          <article className="project-card" key={p.slug}>
-            <Link href={`/work/${p.slug}`} aria-label={`View ${p.name} case study`}>
-              <ProjectVisual slug={p.slug} />
-              <div className="project-card-top">
-                <span className="eyebrow">{p.category}</span>
-                <span className="project-arrow" aria-hidden="true">
-                  <ArrowIcon />
-                </span>
-              </div>
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-              <div className="project-tags">
-                {p.stack.slice(0, 3).map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              <div className="project-role">{p.role}</div>
-            </Link>
-          </article>
-        ))}
-      </div>
-      <a className="text-link" href="https://github.com/Tunaycel">
-        More experiments on GitHub <ArrowIcon />
-      </a>
     </section>
   );
 }

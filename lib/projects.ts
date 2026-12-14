@@ -1,7 +1,7 @@
 export type Project = {
   slug: string;
   name: string;
-  category: "AI integration" | "Full-stack" | "Cloud & backend";
+  category: string;
   subtitle: string;
   summary: string;
   role: string;
@@ -49,22 +49,30 @@ export const projects: Project[] = [
     slug: "pazarpilot",
     name: "PazarPilot",
     category: "Full-stack",
-    subtitle: "One workspace. Multiple marketplaces.",
+    subtitle: "From marketplace orders to shipping labels",
     summary:
-      "A unified operations panel for listings, orders, warehouse locations and integration health across Turkish marketplaces.",
-    role: "Solo product development · Nest2Move",
-    status: "Internship build · integration clients implemented",
-    stack: ["Next.js 16", "TypeScript", "Prisma", "Tailwind CSS", "SQLite"],
+      "I built adapters to sync listings and orders across two marketplaces, tracked stock by warehouse location and connected a carrier API for shipping labels and tracking.",
+    role: "Full-stack development · Nest2Move",
+    status: "Internship project · March–September 2026",
+    stack: [
+      "Next.js 16",
+      "TypeScript",
+      "Prisma",
+      "Tailwind CSS",
+      "SQLite",
+      "OAuth",
+      "Docker Compose",
+    ],
     problem:
       "Selling across Trendyol and Hepsiburada means coordinating listings, stock, orders and shipping across separate systems. PazarPilot brings those operations into a shared workspace.",
     decisions: [
       {
-        title: "Make a marketplace an adapter",
-        body: "Each channel sits behind a shared adapter interface. I implemented REST clients with OAuth token refresh and retry logic for listing and order synchronisation across two marketplace platforms; adding a channel does not require a rewrite of the product.",
+        title: "One interface for two marketplaces",
+        body: "I defined a shared interface for listings and orders. Each adapter handles its own REST requests, OAuth token refresh and retries, so the rest of the application can work with either marketplace in the same way.",
       },
       {
-        title: "Connect the operational details",
-        body: "The panel combines listing management, orders, stock locations, inventory movements and stock overview. A shipping carrier API supports shipment creation, label generation and status tracking.",
+        title: "Warehouse stock and shipping",
+        body: "I built the warehouse module so operators could review stock levels and trace inventory movements by location. I also integrated the carrier API to create shipments, generate labels and track delivery status.",
       },
       {
         title: "Surface exceptions",
@@ -72,7 +80,7 @@ export const projects: Project[] = [
       },
     ],
     outcome:
-      "Built during the six-month Nest2Move internship, with Docker and Docker Compose environments. Marketplace API clients and shipping workflows were implemented; production seller rollout has not been verified for this case study.",
+      "During my six months at Nest2Move, I connected both marketplace clients to the operations panel and integrated shipment creation and tracking. I packaged the stack with Docker Compose for local development and deployment.",
     diagram: [
       "Trendyol / Hepsiburada",
       "Marketplace adapters",
